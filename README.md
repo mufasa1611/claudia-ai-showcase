@@ -18,6 +18,8 @@ Both scenes are drawn by the demo, and the moves are simulated. The code uses cl
 
 ## Try it
 
+**Without running anything:** the pictures above, the [measurements](docs/examples/observations.json) and the [automated checks](https://github.com/mufasa1611/claudia-ai-showcase/actions/workflows/ci.yml) can be viewed directly on GitHub.
+
 **In the browser** (needs a GitHub account and uses its Codespaces allowance): open it, wait for the setup to finish, and run `python demo.py`.
 
 [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/mufasa1611/claudia-ai-showcase?quickstart=1)
@@ -39,6 +41,8 @@ The demo prints what it found, saves the pictures in `demo-output/`, and opens t
 ```powershell
 .venv\Scripts\python -m unittest discover -s tests -t . -v
 ```
+
+More about versions, options, Codespaces and cleaning up: [Running and cleaning up](docs/running.md).
 
 ## How it works
 
