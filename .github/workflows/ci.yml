@@ -1,0 +1,50 @@
+name: Offline perception checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  vision:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Install perception dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Verify that image libraries are available
+        run: python -c "import cv2, numpy; print('OpenCV', cv2.__version__, 'NumPy', numpy.__version__)"
+      - name: Run unit and image regression tests
+        run: python -m unittest discover -s tests -t . -v
+      - name: Run synthetic perception demo
+        run: python demo.py
+      - name: Verify and preserve demo outputs
+        run: |
+          python - <<'PY'
+          import json, pathlib
+          import cv2
+          root = pathlib.Path('demo-output')
+          for name in ('scene.png', 'overlay.png'):
+              assert cv2.imread(str(root / name)) is not None, name
+          observations = json.loads((root / 'observations.json').read_text())
+          assert len(observations) == 4, observations
+          assert sum(o['path'] == 'free' for o in observations) == 3, observations
+          assert sum(o['path'] == 'blocked' for o in observations) == 1, observations
+          print('Verified four arrows: three free and one blocked.')
+          PY
+      - name: Upload non-sensitive demo artifacts
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: claudia-synthetic-perception
+          path: demo-output/
+          if-no-files-found: error
+          retention-days: 7
