@@ -1,15 +1,40 @@
 """Offline visual perception demo. Generates a synthetic scene; never connects to real devices."""
 import argparse
 import json
+import os
+import subprocess
+import sys
 from pathlib import Path
 
 import demo_decision
 from claudia_server import vision_marks
 
 
+def has_viewer():
+    """True when a person runs this in a terminal on a computer that can show a picture."""
+    if any(os.environ.get(name) for name in ("CI", "CODESPACES", "SSH_CONNECTION")) or not sys.stdout.isatty():
+        return False
+    return (sys.platform in ("win32", "darwin")
+            or bool(os.environ.get("DISPLAY") or os.environ.get("WAYLAND_DISPLAY")))
+
+
+def open_picture(path):
+    """Opens the file in the computer's own viewer. False when there is none."""
+    try:
+        if sys.platform == "win32":
+            os.startfile(path)
+        else:
+            subprocess.Popen(["open" if sys.platform == "darwin" else "xdg-open", str(path)],
+                             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    except OSError:
+        return False
+    return True
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, default=Path("demo-output"))
+    parser.add_argument("--no-open", action="store_true", help="only save the animation, do not open it")
     args = parser.parse_args()
     if not vision_marks.available():
         parser.error("Install the packages listed in requirements.txt to run image perception.")
@@ -41,6 +66,8 @@ def main():
     print("  observations.json  the full measurements")
     if not animated:
         print("decision.gif was not written: this OpenCV version cannot save GIF files.")
+    elif not args.no_open and has_viewer() and open_picture((args.out/"decision.gif").resolve()):
+        print("\nOpening decision.gif ...")
 
 
 if __name__ == "__main__":

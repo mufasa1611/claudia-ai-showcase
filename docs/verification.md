@@ -63,3 +63,7 @@ The complete suite and `demo.py` were run from a normal checkout on Windows, whi
 | Observations | Identical to `docs/examples/observations.json` | Same environments |
 
 `docs/examples/overlay.png` now has a colour key under the picture and was written with OpenCV 5.1.0. OpenCV 4.12.0 draws the letters and digits in a different font, so its pictures differ there.
+
+## Opening the animation (29 December 2026)
+
+`demo.py` now opens `decision.gif` when a person runs it in a terminal on a computer with a screen. It does not open it in CI, in Codespaces, over SSH or when the output is redirected. Three tests cover these cases with simulated platforms. The complete suite then has 18 tests, all passing on Windows with Python 3.12.10 and OpenCV 5.1.0. Opening on macOS and on a Linux desktop was not tried on a real computer.
