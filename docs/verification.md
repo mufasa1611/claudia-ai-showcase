@@ -67,3 +67,13 @@ The complete suite and `demo.py` were run from a normal checkout on Windows, whi
 ## Opening the animation (29 December 2026)
 
 `demo.py` now opens `decision.gif` when a person runs it in a terminal on a computer with a screen. It does not open it in CI, in Codespaces, over SSH or when the output is redirected. Three tests cover these cases with simulated platforms. The complete suite then has 18 tests, all passing on Windows with Python 3.12.10 and OpenCV 5.1.0. Opening on macOS and on a Linux desktop was not tried on a real computer.
+
+## App screen example and press point (29 December 2026)
+
+`demo_screen.py` adds a drawn app screen with seven targets. Building it exposed a fault in `vision_marks.py`: a shape with no neighbour nearby got its press point on its corner instead of inside it. The point is now the one deepest inside the shape; between equally deep points, the one farthest from the neighbours. A new test fails with the old code and passes with the new code. The recorded arrow observations did not change.
+
+| Check | Result | Environment |
+| --- | --- | --- |
+| Complete test suite | 22 passed; no failures or skips | Windows, Python 3.12.10, OpenCV 5.1.0 and OpenCV 4.12.0 |
+
+Known limits without OCR: on a light window, white words inside a button are close to the background colour, so the button can be split into several targets. A large plain shape, such as the ellipse in the example, can be classed as an arrow; its press point is still inside it.
