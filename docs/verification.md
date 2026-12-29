@@ -31,10 +31,14 @@ Run `python -m pip install -r requirements.txt`, `python demo.py` and `python -m
 
 The Windows verification ran the extracted modules, tests, and demo source in memory. The demo's output writes were captured rather than modifying files on that machine; the captured PNG outputs were losslessly re-encoded. Native CLI disk output on Windows was not separately exercised. OCR is disabled and was not tested. No live camera, device control, model inference, robotics navigation, or performance benchmark is included in this verification. This is a deterministic synthetic perception example, not a real-world accuracy evaluation.
 
-The [first hosted CI run](https://github.com/mufasa1611/claudia-ai-showcase/actions/runs/52565130045) ended without recorded job steps. Hosted CI must be verified separately; the independent checks above are the evidence for the stated results.
+The [first hosted CI run](https://github.com/mufasa1611/claudia-ai-showcase/actions/runs/52565130045) ended without recorded job steps. The independent checks above preceded the successful hosted rerun recorded below.
 
 ## Hosted CI follow-up and release preparation
 
 The [follow-up hosted run](https://github.com/mufasa1611/claudia-ai-showcase/actions/runs/52567098824) also reported failure without recorded job steps; the log endpoint returned no retrievable log. Its cause is not established, and the independent test evidence remains separate from hosted CI.
 
 The main-branch history was checked for common credential patterns, private network addresses, and infrastructure identifiers. No matches were found in the reviewed text blobs; this limited check is not a comprehensive security audit. The repository includes no environment files, private camera material, or model weights. See [dependency notices](../THIRD_PARTY_NOTICES.md).
+
+## Successful hosted verification (29 December 2026)
+
+[GitHub Actions run 52577933761, attempt 2](https://github.com/mufasa1611/claudia-ai-showcase/actions/runs/52577933761/attempts/2) completed successfully on the public showcase. All 11 regression tests passed, with no failures or skips. The runner used OpenCV 5.1.0 and NumPy 2.6.0; it verified all four arrows (three free and one blocked) and uploaded the synthetic PNG and JSON outputs. The previous runs' lack of job steps does not establish their cause.
