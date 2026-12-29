@@ -51,6 +51,17 @@ def test_tap_point_keeps_away_from_a_close_neighbour():
     assert bar.tap_x > 200  # not over the neighbour at its left end
 
 
+def test_tap_point_lies_well_inside_the_shape():
+    """Alone or beside another button: never on the edge, where a rounded coordinate could miss it."""
+    for gap in (None, 12):
+        image = np.full((560, 900, 3), 235, np.uint8)
+        cv2.rectangle(image, (300, 200), (400, 260), (30, 30, 30), -1)
+        if gap:
+            cv2.rectangle(image, (400 + gap, 200), (500 + gap, 260), (30, 30, 30), -1)
+        button = vision_marks.find(jpeg(image), [], SETTINGS)[0]
+        assert 325 <= button.tap_x <= 375 and 225 <= button.tap_y <= 235, (gap, button.tap_x, button.tap_y)
+
+
 def test_an_empty_picture_falls_back_to_a_named_grid():
     image = np.full((900, 1600, 3), 235, np.uint8)
     found = vision_marks.find(jpeg(image), [], SETTINGS)

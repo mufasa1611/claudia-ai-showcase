@@ -155,15 +155,20 @@ def _text_lines(image: Any) -> list[Found]:
 
 
 def _safe_point(labels: Any, index: int, box: tuple[int, int, int, int], pad: int) -> tuple[int, int]:
-    """The pixel of shape `index` farthest from every other shape, searched near the shape only."""
+    """The pixel deepest inside shape `index`; where several are as deep, the one farthest from every other shape.
+    Searched near the shape only."""
     x, y, w, h = box
     H, W = labels.shape
     x0, y0 = max(0, x - pad), max(0, y - pad)
     x1, y1 = min(W, x + w + pad), min(H, y + h + pad)
     roi = labels[y0:y1, x0:x1]
     own = roi == index
+    # A border of zeros, so that the edge of the searched part also counts as outside the shape.
+    distance = cv2.distanceTransform(np.pad(own.astype(np.uint8), 1), cv2.DIST_L2, 3)[1:-1, 1:-1]
     free = ((roi == 0) | own).astype(np.uint8)
-    distance = cv2.distanceTransform(free, cv2.DIST_L2, 3)
+    if not free.all():
+        apart = cv2.distanceTransform(free, cv2.DIST_L2, 3)
+        distance = distance + 0.5 * apart / float(apart.max())
     ys, xs = np.nonzero(own)
     if len(xs) == 0:
         return x + w // 2, y + h // 2
