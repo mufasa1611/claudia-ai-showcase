@@ -11,4 +11,6 @@ This showcase contains selected original project source and synthetic examples. 
 
 The GitHub Actions workflow references upstream [checkout](https://github.com/actions/checkout), [setup-python](https://github.com/actions/setup-python) and [upload-artifact](https://github.com/actions/upload-artifact) actions rather than copying their code into this repository.
 
+The optional Codespaces configuration references Microsoft's [Python development container image](https://github.com/devcontainers/images/tree/main/src/python); the image is not redistributed here.
+
 The installed packages' exact license and bundled notices apply to their respective versions. This dependency inventory is not a license grant for the original showcase code.
