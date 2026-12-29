@@ -1,7 +1,7 @@
 """Elements found in the screenshot itself, for screens whose own accessibility shows little or nothing.
 
 Games, drawings, video, maps and apps drawn on a canvas give a device's accessibility tree one big node (or
-none), so neither Claude nor the local model has a number to pick. Here the server looks at the picture: text
+none), so an AI model has no number to pick. Here the server looks at the picture: text
 lines (OCR) and separate shapes (connected areas that differ from the background: lines, icons, pieces, buttons)
 each become an element with source "vision", numbered after the device's own elements and marked on the image
 in the same style. A shape that is a thin line with a head is an arrow (vision_paths): its name says where it
@@ -332,7 +332,7 @@ def _bgr(color: str) -> tuple[int, int, int]:
 
 
 def path_notes(paths: list[dict[str, Any]]) -> list[str]:
-    """How to use the waves, in plain words, for whoever plans the next batch (a person, Claude or the local model).
+    """How to use the waves, in plain words, for whoever plans the next batch (a person or an AI model).
     Nothing when no path opens in a later wave."""
     if not any(int(p.get("wave") or 0) > 1 for p in paths):
         return []
