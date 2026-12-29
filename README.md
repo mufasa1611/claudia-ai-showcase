@@ -18,7 +18,7 @@ Both scenes are drawn by the demo, and the moves are simulated. The code uses cl
 
 ## Try it
 
-**Without running anything:** the pictures above, the [measurements](docs/examples/observations.json) and the [automated checks](https://github.com/mufasa1611/claudia-ai-showcase/actions/workflows/ci.yml) can be viewed directly on GitHub.
+**Without running anything:** the pictures above, the [marked arrow scene](docs/examples/overlay.png), its [measurements](docs/examples/observations.json) and the [automated checks](https://github.com/mufasa1611/claudia-ai-showcase/actions/workflows/ci.yml) can be viewed directly on GitHub.
 
 **In the browser** (needs a GitHub account and uses its Codespaces allowance): open it, wait for the setup to finish, and run `python demo.py`.
 
