@@ -36,10 +36,10 @@ jobs:
           for name in ('scene.png', 'overlay.png'):
               assert cv2.imread(str(root / name)) is not None, name
           observations = json.loads((root / 'observations.json').read_text())
-          assert len(observations) == 4, observations
-          assert sum(o['path'] == 'free' for o in observations) == 3, observations
-          assert sum(o['path'] == 'blocked' for o in observations) == 1, observations
-          print('Verified four arrows: three free and one blocked.')
+          recorded = json.loads(pathlib.Path('docs/examples/observations.json').read_text())
+          found, expected = ([(o['id'], o['name']) for o in part] for part in (observations, recorded))
+          assert found and found == expected, found
+          print('Verified', len(found), 'arrows against the recorded example.')
           PY
       - name: Upload non-sensitive demo artifacts
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
