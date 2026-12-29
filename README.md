@@ -59,6 +59,8 @@ The demo detected all four arrows in this synthetic scene. Three paths were free
 | `claudia_server/task_report.py` | Task timing and diagnostic reports |
 | `tests/` | Selected project regression fixtures and portable coordinate tests |
 
-**11 distinct tests passed on 29 December 2026:** nine vision and coordinate tests on Windows with OpenCV and NumPy, plus two independent task-report tests on Linux. No tests were skipped in these completed checks. The demo images and observations above were generated using that same tested perception code. The [hosted GitHub Actions run](https://github.com/mufasa1611/claudia-ai-showcase/actions/runs/52577933761) also passed all 11 tests and validated the synthetic perception example. No claim is made about benchmark accuracy, frame rate or real-world robot navigation.
+**All 11 tests pass on Windows with Python 3.12.10** (checked 29 December 2026), and running `demo.py` there reproduces the images and observations shown above. GitHub Actions runs the same tests and demo on Linux for every push to `main`; the badge above shows the latest result. See the [verification record](docs/verification.md) for versions and limitations.
 
-This is a selected offline engineering edition of the larger private project, adapted for technical review. This portfolio edition is presented for technical review. No open-source license is granted for the original project code. Separately installed third-party components remain subject to their own terms; see [dependency notices](THIRD_PARTY_NOTICES.md).
+No claim is made about benchmark accuracy, frame rate or real-world robot navigation.
+
+This is a selected offline engineering edition of the larger private project, adapted for technical review. No open-source license is granted for the original project code. Separately installed third-party components remain subject to their own terms; see [dependency notices](THIRD_PARTY_NOTICES.md).

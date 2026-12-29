@@ -42,3 +42,12 @@ The main-branch history was checked for common credential patterns, private netw
 ## Successful hosted verification (29 December 2026)
 
 [GitHub Actions run 52577933761, attempt 2](https://github.com/mufasa1611/claudia-ai-showcase/actions/runs/52577933761/attempts/2) completed successfully on the public showcase. All 11 regression tests passed, with no failures or skips. The runner used OpenCV 5.1.0 and NumPy 2.6.0; it verified all four arrows (three free and one blocked) and uploaded the synthetic PNG and JSON outputs. The previous runs' lack of job steps does not establish their cause.
+
+## Windows follow-up (29 December 2026)
+
+The complete suite and `demo.py` were run from a normal checkout on Windows, which the first record above had not covered.
+
+| Check | Result | Environment |
+| --- | --- | --- |
+| Complete test suite | 11 passed; no failures or skips | Windows, Python 3.12.10, OpenCV 4.12.0, NumPy 2.2.6 |
+| `demo.py` writing to disk | Observations and image pixels identical to `docs/examples/` | Same Windows environment |
