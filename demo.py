@@ -7,6 +7,7 @@ import sys
 from pathlib import Path
 
 import demo_decision
+import demo_screen
 from claudia_server import vision_marks
 
 
@@ -52,7 +53,15 @@ def main():
                 "wave": m.arrow.wave if m.arrow else None} for n,m in marks]
     (args.out/"observations.json").write_text(json.dumps(results, indent=2)+"\n", encoding="utf-8")
 
-    print(f"Found {len(marks)} arrows in the picture:")
+    app, targets = demo_screen.find()
+    (args.out/"screen.png").write_bytes(demo_decision.png(demo_screen.draw(app, targets)))
+
+    width, height = demo_screen.DEVICE["w"], demo_screen.DEVICE["h"]
+    print(f"App screen: {len(targets)} targets found in the picture, with the point to press on the "
+          f"{width} x {height} display:")
+    for n, _, (x, y) in targets:
+        print(f"  {n}  press at {x}, {y}")
+    print(f"\nArrow scene: {len(marks)} arrows found:")
     for n, heading, state in demo_decision.describe(marks):
         print(f"  {n}  {heading:<6} {state}")
     print("\nSimulated moves, with a new look at the picture before each one:")
@@ -60,6 +69,7 @@ def main():
         print(f"  {step}. move arrow {turn['number']}  ({turn['reason']})")
     animated = demo_decision.save_gif(args.out/"decision.gif")
     print(f"\nSaved in {args.out}:")
+    print("  screen.png         the app screen with its targets")
     print("  overlay.png        the arrows, their numbers and paths")
     if animated:
         print("  decision.gif       the simulated moves, one by one")
