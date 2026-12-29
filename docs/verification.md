@@ -51,3 +51,15 @@ The complete suite and `demo.py` were run from a normal checkout on Windows, whi
 | --- | --- | --- |
 | Complete test suite | 11 passed; no failures or skips | Windows, Python 3.12.10, OpenCV 4.12.0, NumPy 2.2.6 |
 | `demo.py` writing to disk | Observations and image pixels identical to `docs/examples/` | Same Windows environment |
+
+## Decision animation (29 December 2026)
+
+`demo_decision.py` was added for this showcase, with four tests; the perception modules did not change. It draws the scene, measures it with `vision_marks.find`, picks an arrow by a written rule, removes that arrow from the drawing and measures again. No AI model and no device takes part.
+
+| Check | Result | Environment |
+| --- | --- | --- |
+| Complete test suite | 15 passed; no failures or skips | Windows, Python 3.12.10, OpenCV 5.1.0 with NumPy 2.6.0, and OpenCV 4.12.0 |
+| Simulated order | 2, 1, 3, 4 | Same environments |
+| Observations | Identical to `docs/examples/observations.json` | Same environments |
+
+`docs/examples/overlay.png` now has a colour key under the picture and was written with OpenCV 5.1.0. OpenCV 4.12.0 draws the letters and digits in a different font, so its pictures differ there.
