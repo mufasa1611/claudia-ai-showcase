@@ -4,6 +4,8 @@
 
 Claudia is my experimental AI agent platform for connecting local models to real devices. I built its larger private system around observation, planning, capability-based actions and verification. This offline showcase presents selected, reusable perception and telemetry modules from that work.
 
+> **One part of a complete device-control platform.** The full Claudia platform observes a device, plans, acts and checks the result. This repository illustrates only one step of that: how a picture becomes a decision about what to move next.
+
 **Author:** Mohamed Farid Abdelghany · Computer engineering · Industrial robotics experience
 
 **What the demo is for:** an agent that controls a computer or phone needs to know what is on the screen, where to press, and in which order. This code turns a picture into numbered targets with exact points, and works out which of them are free to move.
@@ -133,4 +135,4 @@ No open-source license is granted for the original project code. Separately inst
 
 ## About this edition
 
-**This repository is for illustration only.** It publishes a small part of my complete Claudia project to show how I design, document and test this kind of software. The complete repository is private and currently open only to me, its developer. This part runs on its own with a drawn scene; it is not the full system and not a finished product.
+**This repository is for illustration only.** Claudia is a complete platform for operating devices; this repository publishes a small part of it, to illustrate how movement decisions are made and how I design, document and test this kind of software. The complete repository is private and currently open only to me, its developer. This part runs on its own with a drawn scene; it is not the full system and not a finished product.
