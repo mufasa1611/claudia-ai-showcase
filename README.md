@@ -104,18 +104,33 @@ It detected all four arrows in this synthetic scene. Three paths are free in wav
 
 [Original input](docs/examples/scene.png) · [Machine-readable observations](docs/examples/observations.json) · [Verification details](docs/verification.md)
 
-## Source and verification
+## Guide to the files
 
-| Module | Purpose |
+**Perception and reporting, taken from the complete project**
+
+| File | What it does |
 | --- | --- |
-| `claudia_server/vision_marks.py` | Element detection, marking, coordinate conversion |
-| `claudia_server/vision_paths.py` | Direction and path measurement |
-| `claudia_server/task_report.py` | Task timing and diagnostic reports |
-| `demo_decision.py` | Written for this showcase: simulated choice, movement and animation |
-| `tests/` | Selected project regression fixtures and portable coordinate tests |
+| `claudia_server/vision_marks.py` | Finds separate shapes in a picture, numbers them, picks a safe point to press on each one, and converts that point to the device's own screen coordinates |
+| `claudia_server/vision_paths.py` | Recognises which shapes are arrows, where they point, what stands in their way, and in which order they can leave |
+| `claudia_server/task_report.py` | Turns the log of a finished agent task into one readable line: result, duration, model answers and errors |
+
+**Demo and tests**
+
+| File | What it does |
+| --- | --- |
+| `demo.py` | Draws the test scene, runs the perception code on it, and saves the pictures and measurements |
+| `demo_decision.py` | Written for this showcase: chooses the next arrow by a simple rule, simulates its move and makes the animation |
+| `tests/` | The automated tests: perception, coordinates, task report and the demo's choices |
+| `docs/` | The recorded demo output and the verification record |
+
+## Verification
 
 **All 15 tests pass on Windows with Python 3.12.10** (checked 29 December 2026), and running `demo.py` there reproduces the pictures shown above and the recorded observations. GitHub Actions runs the same tests and demo on Linux for every push to `main`; the badge above shows the latest result. See the [verification record](docs/verification.md) for versions and limitations.
 
 No claim is made about benchmark accuracy, frame rate or real-world robot navigation.
 
-This is a selected offline engineering edition of the larger private project, adapted for technical review. No open-source license is granted for the original project code. Separately installed third-party components remain subject to their own terms; see [dependency notices](THIRD_PARTY_NOTICES.md).
+No open-source license is granted for the original project code. Separately installed third-party components remain subject to their own terms; see [dependency notices](THIRD_PARTY_NOTICES.md).
+
+## About this edition
+
+**This repository is for illustration only.** It publishes a small part of my complete Claudia project to show how I design, document and test this kind of software. The complete repository is private and currently open only to me, its developer. This part runs on its own with a drawn scene; it is not the full system and not a finished product.
