@@ -8,9 +8,9 @@
 
 ![An app screen: three buttons, three tools and a drawing, each with a frame, a number and a point to press](docs/examples/screen.png)
 
-It can also work out what is in the way. Here four arrows have to leave one by one. Before every move the program looks again, checks the paths and chooses:
+It can also work out what is in the way. Here eight arrows have to leave one by one, and some have two or three others in front of them. Before every move the program looks again, counts what is in the way and chooses. A path is red with two or more arrows in front, blue with one, and green when it is free:
 
-![Animation: four arrows leave the scene one after another; before each move the program looks again, checks the paths and chooses](docs/examples/decision.gif)
+![Animation: eight arrows leave the scene one after another; before each move the program looks again, counts the arrows in each path and chooses. Paths turn from red to blue to green](docs/examples/decision.gif)
 
 Both scenes are drawn by the demo, and the moves are simulated. The code uses classical image processing (OpenCV); the choice of the next arrow is a short written rule, not an AI model.
 
@@ -36,7 +36,7 @@ python -m venv .venv
 
 **On Linux and macOS:** create the environment with `python3 -m venv .venv` and use `.venv/bin/python` in place of `.venv\Scripts\python`.
 
-The demo prints what it found, saves the pictures in `demo-output/`, and opens the animation when it runs on your own computer (`--no-open` prevents that). To run the 22 automated tests:
+The demo prints what it found, saves the pictures in `demo-output/`, and opens the animation when it runs on your own computer (`--no-open` prevents that). To run the 24 automated tests:
 
 ```powershell
 .venv\Scripts\python -m unittest discover -s tests -t . -v

@@ -3,14 +3,14 @@
     "id": 1,
     "name": "arrow right, path free",
     "bounds": [
-      195,
-      132,
-      433,
+      115,
+      112,
+      473,
       37
     ],
     "tap": [
-      608,
-      150
+      568,
+      130
     ],
     "path": "free",
     "wave": 1
@@ -19,48 +19,112 @@
     "id": 2,
     "name": "arrow left, path free",
     "bounds": [
-      173,
-      282,
-      333,
+      103,
+      232,
+      463,
       37
     ],
     "tap": [
-      192,
-      300
+      122,
+      250
     ],
     "path": "free",
     "wave": 1
   },
   {
     "id": 3,
-    "name": "arrow down, path free",
+    "name": "arrow up, path crossed by 1 on its way out, opens in wave 2",
     "bounds": [
-      582,
-      395,
+      632,
+      273,
       37,
-      183
+      233
     ],
     "tap": [
-      600,
-      558
+      650,
+      292
     ],
     "path": "free",
-    "wave": 1
+    "wave": 2
   },
   {
     "id": 4,
     "name": "arrow up, path blocked by 2, opens in wave 2",
     "bounds": [
+      482,
+      453,
+      37,
+      183
+    ],
+    "tap": [
+      500,
+      472
+    ],
+    "path": "blocked",
+    "wave": 2
+  },
+  {
+    "id": 5,
+    "name": "arrow right, path blocked by 3, opens in wave 3",
+    "bounds": [
+      115,
+      352,
+      313,
+      37
+    ],
+    "tap": [
+      408,
+      370
+    ],
+    "path": "blocked",
+    "wave": 3
+  },
+  {
+    "id": 6,
+    "name": "arrow down, path blocked by 8",
+    "bounds": [
+      802,
+      185,
+      37,
+      143
+    ],
+    "tap": [
+      820,
+      308
+    ],
+    "path": "blocked",
+    "wave": 0
+  },
+  {
+    "id": 7,
+    "name": "arrow up, path blocked by 5",
+    "bounds": [
       282,
-      373,
+      453,
       37,
       183
     ],
     "tap": [
       300,
-      392
+      472
     ],
     "path": "blocked",
-    "wave": 2
+    "wave": 0
+  },
+  {
+    "id": 8,
+    "name": "arrow left, path blocked by 4",
+    "bounds": [
+      613,
+      542,
+      253,
+      37
+    ],
+    "tap": [
+      632,
+      560
+    ],
+    "path": "blocked",
+    "wave": 0
   }
 ]

@@ -14,8 +14,10 @@
 
 ## Reproducible example
 
+This table describes the scene with four arrows used until the eight-arrow scene [described below](#scene-with-eight-arrows-29-december-2026). The linked files show the current scene.
+
 - [Input scene](examples/scene.png), 900 × 700 pixels.
-- [Actual annotated result](examples/overlay.png), 900 × 700 pixels.
+- [Actual annotated result](examples/overlay.png), 900 × 756 pixels with its key.
 - [Exact observation data](examples/observations.json).
 
 | ID | Direction | Path | Opening wave |
@@ -77,3 +79,23 @@ The complete suite and `demo.py` were run from a normal checkout on Windows, whi
 | Complete test suite | 22 passed; no failures or skips | Windows, Python 3.12.10, OpenCV 5.1.0 and OpenCV 4.12.0 |
 
 Known limits without OCR: on a light window, white words inside a button are close to the background colour, so the button can be split into several targets. A large plain shape, such as the ellipse in the example, can be classed as an arrow; its press point is still inside it.
+
+## Scene with eight arrows (29 December 2026)
+
+The arrow scene now has eight arrows: three free, two with one arrow in front, two with two, and one with three. The perception modules did not change. They report whether a path is free and the first arrow in it; `demo_decision.py` counts all arrows in a path from the measured positions, and a test compares both in every look. This count covers level and upright arrows only. The demo also draws the annotated picture itself, with its own colours.
+
+| Arrow | Direction | In front, nearest first |
+| --- | --- | --- |
+| 1, 2, 3 | Right, left, up | None |
+| 4 | Up | 2, 1 |
+| 5 | Right | 3 |
+| 6 | Down | 8 |
+| 7 | Up | 5, 2, 1 |
+| 8 | Left | 4, 7 |
+
+| Check | Result | Environment |
+| --- | --- | --- |
+| Complete test suite | 24 passed; no failures or skips | Windows, Python 3.12.10, OpenCV 5.1.0 and OpenCV 4.12.0 |
+| Simulated order | 1, 2, 3, 4, 5, 7, 8, 6 | Same environments |
+
+The hosted check now compares the numbers, directions and paths of the arrows with `docs/examples/observations.json` in place of fixed counts.
