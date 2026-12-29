@@ -64,3 +64,41 @@ def draw(raw, targets):
     cv2.putText(strip, "target found in the picture, with the point to press", (50, 28),
                 cv2.FONT_HERSHEY_SIMPLEX, 0.55, demo_decision.WHITE, 1, cv2.LINE_AA)
     return np.vstack([image, strip])
+
+
+def separate(raw):
+    """The first steps of `vision_marks` on their own, for the picture that explains them: which pixels differ from
+    the background, and which of them touch each other. Returns the mask, the labelled areas and their number."""
+    import cv2
+    import numpy as np
+    grey = cv2.cvtColor(cv2.imdecode(np.frombuffer(raw, np.uint8), cv2.IMREAD_COLOR), cv2.COLOR_BGR2GRAY)
+    searched = np.ones(grey.shape, bool)
+    for x, y, w, h in REPORTED.values():
+        searched[y:y + h, x:x + w] = False
+    background = int(np.median(grey[searched]))
+    differs = np.abs(grey.astype(np.int16) - background) > vision_marks.DEFAULTS["contrast"]
+    mask = (differs & searched).astype(np.uint8)
+    count, labels = cv2.connectedComponents(mask, connectivity=8)
+    return mask, labels, count - 1
+
+
+def draw_steps(raw, targets):
+    """Four pictures in one: how the targets are found, from the screenshot to the numbers."""
+    import cv2
+    import numpy as np
+    picture = cv2.imdecode(np.frombuffer(raw, np.uint8), cv2.IMREAD_COLOR)
+    mask, labels, count = separate(raw)
+    colors = np.array([WINDOW, (94, 197, 34), (90, 90, 235), (246, 170, 59), (60, 190, 250), (200, 110, 220),
+                       (80, 160, 255), (220, 210, 90)], np.uint8)
+    areas = colors[np.where(labels > 0, (labels - 1) % (len(colors) - 1) + 1, 0)]
+    panels = (("1  The screenshot", picture),
+              ("2  Pixels that differ from the background", cv2.cvtColor(mask * 255, cv2.COLOR_GRAY2BGR)),
+              (f"3  Pixels that touch form one shape: {count}", areas),
+              ("4  Number and press point for each", draw(raw, targets)[:HEIGHT]))
+    cells = []
+    for title, image in panels:
+        head = np.full((64, WIDTH, 3), demo_decision.PANEL, np.uint8)
+        cv2.putText(head, title, (18, 43), cv2.FONT_HERSHEY_SIMPLEX, 1.1, TEXT, 2, cv2.LINE_AA)
+        cells.append(cv2.copyMakeBorder(np.vstack([head, image]), 8, 8, 8, 8, cv2.BORDER_CONSTANT, value=(15, 10, 10)))
+    sheet = np.vstack([np.hstack(cells[:2]), np.hstack(cells[2:])])
+    return cv2.resize(sheet, None, fx=0.6, fy=0.6, interpolation=cv2.INTER_AREA)
