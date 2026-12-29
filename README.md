@@ -59,4 +59,4 @@ The demo detected all four arrows in this synthetic scene. Three paths were free
 
 **11 distinct tests passed on 29 December 2026:** nine vision and coordinate tests on Windows with OpenCV and NumPy, plus two independent task-report tests on Linux. No tests were skipped in these completed checks. The demo images and observations above were generated using that same tested perception code. The hosted CI workflow is configured but its first run ended without recorded steps; hosted verification is still pending. No claim is made about benchmark accuracy, frame rate or real-world robot navigation.
 
-This is a selected offline engineering edition of the larger private project, adapted for technical review. A distribution license and dependency review must be completed before public release.
+This is a selected offline engineering edition of the larger private project, adapted for technical review. This portfolio edition is presented for technical review. No open-source license is granted for the original project code. Separately installed third-party components remain subject to their own terms; see [dependency notices](THIRD_PARTY_NOTICES.md).
