@@ -44,7 +44,7 @@ python3 -m venv .venv
 
 ### What you should see
 
-`demo.py` draws a test scene, finds the four arrows in it, and saves this annotated picture as `demo-output/overlay.png`. Green marks a free path, blue a blocked one:
+`demo.py` draws a test scene, finds the four arrows in it, and saves this annotated picture as `demo-output/overlay.png`. Green marks a path that is free now. Blue marks a path that is blocked now but opens in the next step, once the arrow in front of it has left:
 
 ![Annotated output of the synthetic arrow scene](docs/examples/overlay.png)
 
