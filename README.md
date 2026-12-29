@@ -68,11 +68,11 @@ Simulated moves, with a new look at the picture before each one:
   4. move arrow 4  (free, lowest number)
 ```
 
-It saves the animation above as `demo-output/decision.gif` and this annotated picture as `demo-output/overlay.png`. Blue marks a path that is blocked now and opens once the arrows in front of it have left:
+It saves the animation above as `demo-output/decision.gif` and opens it when you run the demo on your own computer (`--no-open` prevents that). In Codespaces, open the file from the file list. It also saves this annotated picture as `demo-output/overlay.png`. Blue marks a path that is blocked now and opens once the arrows in front of it have left:
 
 ![Annotated output of the synthetic arrow scene](docs/examples/overlay.png)
 
-The last command runs the automated tests for the published modules. It ends with `Ran 15 tests` and `OK`.
+The last command runs the automated tests for the published modules. It ends with `Ran 18 tests` and `OK`.
 
 ## What this edition demonstrates
 
@@ -122,12 +122,12 @@ It detected all four arrows in this synthetic scene. Three paths are free in wav
 | --- | --- |
 | `demo.py` | Draws the test scene, runs the perception code on it, and saves the pictures and measurements |
 | `demo_decision.py` | Written for this showcase: chooses the next arrow by a simple rule, simulates its move and makes the animation |
-| `tests/` | The automated tests: perception, coordinates, task report and the demo's choices |
+| `tests/` | The automated tests: perception, coordinates, task report, the demo's choices and when it opens the animation |
 | `docs/` | The recorded demo output and the verification record |
 
 ## Verification
 
-**All 15 tests pass on Windows with Python 3.12.10** (checked 29 December 2026), and running `demo.py` there reproduces the pictures shown above and the recorded observations. GitHub Actions runs the same tests and demo on Linux for every push to `main`; the badge above shows the latest result. See the [verification record](docs/verification.md) for versions and limitations.
+**All 18 tests pass on Windows with Python 3.12.10** (checked 29 December 2026), and running `demo.py` there reproduces the pictures shown above and the recorded observations. GitHub Actions runs the same tests and demo on Linux for every push to `main`; the badge above shows the latest result. See the [verification record](docs/verification.md) for versions and limitations.
 
 No claim is made about benchmark accuracy, frame rate or real-world robot navigation.
 
