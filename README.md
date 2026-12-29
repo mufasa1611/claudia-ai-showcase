@@ -6,6 +6,50 @@ Claudia is my experimental AI agent platform for connecting local models to real
 
 **Author:** Mohamed Farid Abdelghany · Computer engineering · Industrial robotics experience
 
+## Quick start
+
+No API keys, AI models, cameras, personal servers or physical devices are required.
+
+### In the browser
+
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/mufasa1611/claudia-ai-showcase?quickstart=1)
+
+This opens a ready-made Python 3.12 environment and installs the image libraries there; nothing is installed on your computer. It needs a GitHub account and uses that account's Codespaces allowance. When setup has finished, run `python demo.py` in the terminal and open `demo-output/overlay.png`.
+
+### On your computer
+
+Requires Git and Python 3.12. The virtual environment keeps the image libraries separate from your other projects.
+
+**Windows (PowerShell)**
+
+```powershell
+git clone https://github.com/mufasa1611/claudia-ai-showcase.git
+cd claudia-ai-showcase
+python -m venv .venv
+.venv\Scripts\python -m pip install -r requirements.txt
+.venv\Scripts\python demo.py
+.venv\Scripts\python -m unittest discover -s tests -t . -v
+```
+
+**Linux and macOS**
+
+```bash
+git clone https://github.com/mufasa1611/claudia-ai-showcase.git
+cd claudia-ai-showcase
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python demo.py
+.venv/bin/python -m unittest discover -s tests -t . -v
+```
+
+### What you should see
+
+`demo.py` draws a test scene, finds the four arrows in it, and saves this annotated picture as `demo-output/overlay.png`. Green marks a path that is free now. Blue marks a path that is blocked now but opens in the next step, once the arrow in front of it has left:
+
+![Annotated output of the synthetic arrow scene](docs/examples/overlay.png)
+
+The last command runs the automated tests for the published modules. It ends with `Ran 11 tests` and `OK`.
+
 ## What this edition demonstrates
 
 - **Visual perception:** extract shapes and safe interaction points from images when accessibility information is incomplete.
@@ -30,23 +74,11 @@ flowchart LR
 
 The showcase stops at action intent. It does not execute actions on a real device.
 
-## Try it locally
-
-Requires Python 3.12 (verified with Python 3.12.10 and 3.12.16). Install the image-processing dependencies, then run the offline example:
-
-```bash
-python -m pip install -r requirements.txt
-python demo.py
-python -m unittest discover -s tests -t . -v
-```
+## What the demo shows
 
 The demo generates its own synthetic scene and writes `demo-output/scene.png`, `overlay.png` and `observations.json`. It does not access a camera or a live endpoint. OCR is disabled in this demo to keep it deterministic.
 
-## Actual perception result
-
-![Annotated output of the synthetic arrow scene](docs/examples/overlay.png)
-
-The demo detected all four arrows in this synthetic scene. Three paths were free in wave 1; the upward arrow was blocked by arrow 2 and became clear in wave 2. Each detection includes a bounding box, direction and target coordinates.
+It detected all four arrows in this synthetic scene. Three paths were free in wave 1; the upward arrow was blocked by arrow 2 and became clear in wave 2. Each detection includes a bounding box, direction and target coordinates.
 
 [Original input](docs/examples/scene.png) · [Machine-readable observations](docs/examples/observations.json) · [Verification details](docs/verification.md)
 
@@ -59,6 +91,8 @@ The demo detected all four arrows in this synthetic scene. Three paths were free
 | `claudia_server/task_report.py` | Task timing and diagnostic reports |
 | `tests/` | Selected project regression fixtures and portable coordinate tests |
 
-**11 distinct tests passed on 29 December 2026:** nine vision and coordinate tests on Windows with OpenCV and NumPy, plus two independent task-report tests on Linux. No tests were skipped in these completed checks. The demo images and observations above were generated using that same tested perception code. The [hosted GitHub Actions run](https://github.com/mufasa1611/claudia-ai-showcase/actions/runs/52577933761) also passed all 11 tests and validated the synthetic perception example. No claim is made about benchmark accuracy, frame rate or real-world robot navigation.
+**All 11 tests pass on Windows with Python 3.12.10** (checked 29 December 2026), and running `demo.py` there reproduces the picture shown above and the recorded observations. GitHub Actions runs the same tests and demo on Linux for every push to `main`; the badge above shows the latest result. See the [verification record](docs/verification.md) for versions and limitations.
 
-This is a selected offline engineering edition of the larger private project, adapted for technical review. This portfolio edition is presented for technical review. No open-source license is granted for the original project code. Separately installed third-party components remain subject to their own terms; see [dependency notices](THIRD_PARTY_NOTICES.md).
+No claim is made about benchmark accuracy, frame rate or real-world robot navigation.
+
+This is a selected offline engineering edition of the larger private project, adapted for technical review. No open-source license is granted for the original project code. Separately installed third-party components remain subject to their own terms; see [dependency notices](THIRD_PARTY_NOTICES.md).
