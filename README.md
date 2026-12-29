@@ -30,7 +30,7 @@ The showcase stops at action intent. It does not execute actions on a real devic
 
 ## Try it locally
 
-Requires Python 3.12 (the version used for the initial local checks). Install the image-processing dependencies, then run the offline example:
+Requires Python 3.12 (verified with Python 3.12.10 and 3.12.16). Install the image-processing dependencies, then run the offline example:
 
 ```bash
 python -m pip install -r requirements.txt
@@ -39,6 +39,14 @@ python -m unittest discover -s tests -t . -v
 ```
 
 The demo generates its own synthetic scene and writes `demo-output/scene.png`, `overlay.png` and `observations.json`. It does not access a camera or a live endpoint. OCR is disabled in this demo to keep it deterministic.
+
+## Actual perception result
+
+![Annotated output of the synthetic arrow scene](docs/examples/overlay.png)
+
+The demo detected all four arrows in this synthetic scene. Three paths were free in wave 1; the upward arrow was blocked by arrow 2 and became clear in wave 2. Each detection includes a bounding box, direction and target coordinates.
+
+[Original input](docs/examples/scene.png) · [Machine-readable observations](docs/examples/observations.json) · [Verification details](docs/verification.md)
 
 ## Source and verification
 
@@ -49,6 +57,6 @@ The demo generates its own synthetic scene and writes `demo-output/scene.png`, `
 | `claudia_server/task_report.py` | Task timing and diagnostic reports |
 | `tests/` | Selected project regression fixtures and portable coordinate tests |
 
-Initial local check (29 December 2026): **4 tests passed**; 2 image-test modules were skipped because OpenCV was not available. The included image demo and visual regression tests still require a dependency-enabled verification run. No claim is made about benchmark accuracy, frame rate or real-world robot navigation.
+**11 distinct tests passed on 29 December 2026:** nine vision and coordinate tests on Windows with OpenCV and NumPy, plus two independent task-report tests on Linux. No tests were skipped in these completed checks. The demo images and observations above were generated using that same tested perception code. The hosted CI workflow is configured but its first run ended without recorded steps; hosted verification is still pending. No claim is made about benchmark accuracy, frame rate or real-world robot navigation.
 
 This is a selected offline engineering edition of the larger private project, adapted for technical review. A distribution license and dependency review must be completed before public release.

@@ -1,0 +1,66 @@
+[
+  {
+    "id": 1,
+    "name": "arrow right, path free",
+    "bounds": [
+      195,
+      132,
+      433,
+      37
+    ],
+    "tap": [
+      608,
+      150
+    ],
+    "path": "free",
+    "wave": 1
+  },
+  {
+    "id": 2,
+    "name": "arrow left, path free",
+    "bounds": [
+      173,
+      282,
+      333,
+      37
+    ],
+    "tap": [
+      192,
+      300
+    ],
+    "path": "free",
+    "wave": 1
+  },
+  {
+    "id": 3,
+    "name": "arrow down, path free",
+    "bounds": [
+      582,
+      395,
+      37,
+      183
+    ],
+    "tap": [
+      600,
+      558
+    ],
+    "path": "free",
+    "wave": 1
+  },
+  {
+    "id": 4,
+    "name": "arrow up, path blocked by 2, opens in wave 2",
+    "bounds": [
+      282,
+      373,
+      37,
+      183
+    ],
+    "tap": [
+      300,
+      392
+    ],
+    "path": "blocked",
+    "wave": 2
+  }
+]

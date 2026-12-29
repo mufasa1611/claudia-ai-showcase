@@ -1,0 +1,34 @@
+# Verification record
+
+**Date:** 29 December 2026  
+**Tested source snapshot:** `5dad1e9892cbc469542d31ffd62ce14563bb731a` (original 13-file showcase). The subsequent changes add CI and documentation, not perception code.
+
+| Check | Result | Environment |
+| --- | --- | --- |
+| Visual regression tests | 7 passed | Windows, Python 3.12.10, OpenCV 4.12.0, NumPy 2.2.6 |
+| Coordinate mapping | 2 passed | Same Windows environment |
+| Task-report regression tests | 2 passed | Linux, Python 3.12.16 |
+| Synthetic image demo | 4 detected arrows, 3 free, 1 blocked | Same Windows environment |
+
+**Total: 11 distinct tests passed, with no failures or skips in these checks.**
+
+## Reproducible example
+
+- [Input scene](examples/scene.png), 900 × 700 pixels.
+- [Actual annotated result](examples/overlay.png), 900 × 700 pixels.
+- [Exact observation data](examples/observations.json).
+
+| ID | Direction | Path | Opening wave |
+| --- | --- | --- | --- |
+| 1 | Right | Free | 1 |
+| 2 | Left | Free | 1 |
+| 3 | Down | Free | 1 |
+| 4 | Up | Blocked by 2 | 2 |
+
+Run `python -m pip install -r requirements.txt`, `python demo.py` and `python -m unittest discover -s tests -t . -v` from the repository root in an isolated Python 3.12 environment.
+
+## Scope and limitations
+
+The Windows verification ran the extracted modules, tests, and demo source in memory. The demo's output writes were captured rather than modifying files on that machine; the captured PNG outputs were losslessly re-encoded. Native CLI disk output on Windows was not separately exercised. OCR is disabled and was not tested. No live camera, device control, model inference, robotics navigation, or performance benchmark is included in this verification. This is a deterministic synthetic perception example, not a real-world accuracy evaluation.
+
+The [first hosted CI run](https://github.com/mufasa1611/claudia-ai-showcase/actions/runs/52565130045) ended without recorded job steps. Hosted CI must be verified separately; the independent checks above are the evidence for the stated results.
