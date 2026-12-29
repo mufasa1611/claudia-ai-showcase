@@ -18,15 +18,23 @@ Before every move the program looks at the picture again. Arrow 2 goes first bec
 
 No API keys, AI models, cameras, personal servers or physical devices are required.
 
-### In the browser
+### Review without running code
+
+[Watch the recorded decision animation](docs/examples/decision.gif) · [Inspect the annotated scene](docs/examples/overlay.png) · [Read the measurements](docs/examples/observations.json)
+
+These examples are available directly on GitHub without a download or a GitHub account. The [automated checks](https://github.com/mufasa1611/claudia-ai-showcase/actions/workflows/ci.yml) show the latest test status. Use either option below only if you want to reproduce the results yourself.
+
+### Run in the browser (optional)
 
 [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/mufasa1611/claudia-ai-showcase?quickstart=1)
 
-This opens a ready-made Python 3.12 environment and installs the image libraries there; nothing is installed on your computer. It needs a GitHub account and uses that account's Codespaces allowance. When setup has finished, run `python demo.py` in the terminal and open `demo-output/decision.gif`.
+This opens a ready-made Python 3.12 environment and installs the image libraries there; nothing is installed on your computer. It needs a GitHub account and uses that account's Codespaces allowance. When setup has finished, run `python demo.py` in the terminal and open `demo-output/decision.gif` in the file explorer. To run the regression suite there as well, use `python -B -m unittest discover -s tests -t . -v`.
+
+Stop or [delete your Codespace](https://github.com/codespaces) when finished. A stopped Codespace can still use storage allowance.
 
 ### On your computer
 
-Requires Git and Python 3.12. The virtual environment keeps the image libraries separate from your other projects.
+Requires Git and Python 3.12. Check your interpreter with `python --version` (or `python3 --version`); select Python 3.12 before creating the virtual environment if necessary. The virtual environment keeps the image libraries separate from your other projects.
 
 **Windows (PowerShell)**
 
@@ -49,6 +57,8 @@ python3 -m venv .venv
 .venv/bin/python demo.py
 .venv/bin/python -m unittest discover -s tests -t . -v
 ```
+
+**Local files and cleanup:** the checkout contains the source, Git metadata, the `.venv` environment and the generated `demo-output/` folder. Python may also leave bytecode caches. To avoid a separate package-download cache, add `--no-cache-dir` to the pip install command. After saving any results you want to keep, you can remove your checkout; no service or device connection is installed. Use `--no-open` to save results without launching a viewer, or `--out path/to/output` to select another output folder. GIF generation requires an OpenCV build with animation support; the static image and JSON are still useful if GIF writing is unavailable.
 
 ### What you should see
 
