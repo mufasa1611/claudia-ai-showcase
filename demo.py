@@ -51,6 +51,7 @@ def main():
 
     app, targets = demo_screen.find()
     (args.out/"screen.png").write_bytes(demo_decision.png(demo_screen.draw(app, targets)))
+    (args.out/"steps.png").write_bytes(demo_decision.png(demo_screen.draw_steps(app, targets)))
 
     width, height = demo_screen.DEVICE["w"], demo_screen.DEVICE["h"]
     print(f"App screen: {len(targets)} targets found in the picture, with the point to press on the "
@@ -66,6 +67,7 @@ def main():
     animated = demo_decision.save_gif(args.out/"decision.gif")
     print(f"\nSaved in {args.out}:")
     print("  screen.png         the app screen with its targets")
+    print("  steps.png          how these targets are found, step by step")
     print("  overlay.png        the arrows, their ways out and what stands in them")
     if animated:
         print("  decision.gif       the simulated moves, one by one")

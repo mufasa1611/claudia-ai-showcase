@@ -1,7 +1,7 @@
 """The app screen of the demo: every button is found once, and its press point is on it."""
 import unittest
 try:
-    import cv2  # noqa: F401
+    import cv2
 except ImportError as exc:
     raise unittest.SkipTest("OpenCV/NumPy unavailable; install the vision requirements") from exc
 import demo_screen
@@ -16,6 +16,13 @@ class ScreenTests(unittest.TestCase):
         for name, (x, y, w, h), _ in demo_screen.BUTTONS:
             on_it = [f for _, f, _ in self.targets if x < f.tap_x < x + w and y < f.tap_y < y + h]
             self.assertEqual(len(on_it), 1, name)
+
+    def test_the_explained_steps_find_the_same_shapes(self):
+        """The picture of the steps shows what the perception code really does."""
+        raw, targets = demo_screen.find()
+        _, labels, count = demo_screen.separate(raw)
+        boxes = {cv2.boundingRect((labels == i).astype("uint8")) for i in range(1, count + 1)}
+        self.assertEqual(boxes, {(f.x, f.y, f.w, f.h) for _, f, _ in targets})
 
     def test_what_the_device_reported_is_not_listed_again(self):
         for x, y, w, h in demo_screen.REPORTED.values():

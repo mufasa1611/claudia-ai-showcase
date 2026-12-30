@@ -151,6 +151,19 @@ def _centered(image, value, x, y, color, size, weight):
                 cv2.LINE_AA)
 
 
+def _tail(f):
+    """The end of the arrow without the head."""
+    dx, dy = _way(f)
+    return (f.x if dx > 0 else f.x + f.w if dx else f.x + f.w / 2,
+            f.y if dy > 0 else f.y + f.h if dy else f.y + f.h / 2)
+
+
+def _number(image, n, place, size):
+    import cv2
+    cv2.circle(image, _at(*place), int(17 * size * ZOOM), WHITE, -1, cv2.LINE_AA)
+    _centered(image, str(n), place[0], place[1] + 7 * size, BACKGROUND, 0.65 * size, 2)
+
+
 def annotate(raw, marks, size=1.0, chosen=None):
     """The picture at ZOOM times its size, with every arrow's number, its way and what stands in it: green with
     nothing in front, blue with one arrow, red with more; a ring on each arrow in the way, and the count beside
@@ -175,10 +188,7 @@ def annotate(raw, marks, size=1.0, chosen=None):
     for n, f in marks:
         dx, dy = _way(f)
         # The number at the tail, the point to press on the head, the state beside the head.
-        tail = (f.x if dx > 0 else f.x + f.w if dx else f.x + f.w / 2,
-                f.y if dy > 0 else f.y + f.h if dy else f.y + f.h / 2)
-        cv2.circle(image, _at(*tail), int(17 * size * ZOOM), WHITE, -1, cv2.LINE_AA)
-        _centered(image, str(n), tail[0], tail[1] + 7 * size, BACKGROUND, 0.65 * size, 2)
+        _number(image, n, _tail(f), size)
         cv2.circle(image, _at(f.tap_x, f.tap_y), 5 * ZOOM, BACKGROUND, -1, cv2.LINE_AA)
         count = len(waiting[n])
         state = f"{count} in front" if count else "free"
@@ -258,16 +268,20 @@ def frames(arrows=ARROWS):
         why = turn["reason"].split(", ", 1)
         decision = [f"Move {turn['number']}", f"Why: {why[0]},", why[1]]
         shown.append((_frame(_enlarged(raw), 0, order=order), 1200 if first else 400))
-        shown.append((_frame(annotate(raw, marks, 1.15), 1, lines, order=order), 5000 if first else 1800))
+        shown.append((_frame(annotate(raw, marks, 1.15), 1, lines, order=order), 5000 if first else 1500))
         shown.append((_frame(annotate(raw, marks, 1.15, turn["number"]), 2, lines, decision, order),
-                      3000 if first else 1600))
+                      3000 if first else 1400))
         order.append(turn["number"])
         others = [a for a in turn["arrows"] if a is not turn["moving"]]
         start, head, (dx, dy) = turn["moving"]
         for step in range(1, 9):
             by = int(1000 * (step / 8) ** 2)
             moved = ((start[0] + dx*by, start[1] + dy*by), (head[0] + dx*by, head[1] + dy*by), (dx, dy))
-            shown.append((_frame(_enlarged(png(scene([*others, moved]))), 3, decision=decision, order=order), 60))
+            picture = _enlarged(png(scene([*others, moved])))
+            for n, f in marks:
+                x, y = _tail(f)
+                _number(picture, n, (x + dx*by, y + dy*by) if n == turn["number"] else (x, y), 1.15)
+            shown.append((_frame(picture, 3, decision=decision, order=order), 60))
     shown.append((_frame(_enlarged(png(scene([]))), -1, decision=["All arrows are out"], order=order), 3000))
     return shown
 
